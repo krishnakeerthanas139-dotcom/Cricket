@@ -1,0 +1,9 @@
+<svg width="60" height="200" viewBox="0 0 60 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Handle -->
+  <rect x="25" y="0" width="10" height="60" rx="3" fill="#5D4037" />
+  <rect x="23" y="5" width="14" height="10" rx="2" fill="#3E2723" />
+  <!-- Blade -->
+  <path d="M 10 60 L 50 60 L 55 180 Q 30 200 5 180 Z" fill="#FFCC80" stroke="#E65100" stroke-width="2"/>
+  <!-- Spine -->
+  <line x1="30" y1="60" x2="30" y2="180" stroke="#E65100" stroke-width="1" opacity="0.5"/>
+</svg>

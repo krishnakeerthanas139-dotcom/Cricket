@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="A complete responsive cricket game with batting and bowling mechanics.">
+    <title>Super Over Cricket</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="game-container">
+        <!-- HUD / Scoreboard -->
+        <header id="scoreboard" class="hidden">
+            <div class="score-team">
+                <span id="batting-team-name">IND</span>
+                <span id="score-display">0/0</span>
+            </div>
+            <div class="match-info">
+                <span id="status-msg">Target: <span id="target-score">--</span></span>
+                <span id="overs-display">0.0</span>
+            </div>
+        </header>
+
+        <!-- Main Game Area -->
+        <main id="field">
+            <!-- Background Elements -->
+            <div class="grass"></div>
+            <div class="pitch">
+                <div class="crease bowler-crease"></div>
+                
+                <!-- Game Elements -->
+                <div id="stumps-bowler" class="stumps"><img src="images/stumps.svg" alt="stumps"></div>
+                <div id="stumps-batsman" class="stumps"><img src="images/stumps.svg" alt="stumps"></div>
+                
+                <div class="crease batsman-crease"></div>
+
+                <!-- Interactive Elements -->
+                <div id="ball" class="ball hid"><img src="images/ball.svg" alt="ball"></div>
+                <div id="bat" class="bat"><img src="images/bat.svg" alt="bat"></div>
+                
+                <!-- Feedback Text (e.g., "Nice Shot!") -->
+                <div id="feedback-text" class="feedback"></div>
+            </div>
+        </main>
+
+        <!-- Screens -->
+
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen">
+            <h1>SUPER OVER<br>CRICKET</h1>
+            <p>One Over. Batting & Bowling.</p>
+            <button id="start-btn" class="primary-btn">PLAY MATCH</button>
+            <button id="rules-btn" class="secondary-btn">INSTRUCTIONS</button>
+        </div>
+
+        <!-- Toss Screen -->
+        <div id="toss-screen" class="screen hidden">
+            <h2>TOSS</h2>
+            <div class="coin-flip">
+                <div id="coin" class="coin">Heads</div>
+            </div>
+            <div id="toss-buttons" class="hidden">
+                <p>You Won the Toss!</p>
+                <button onclick="startGame(true)" class="primary-btn">BAT</button>
+                <button onclick="startGame(false)" class="secondary-btn">BOWL</button>
+            </div>
+            <div id="toss-result-msg" class="hidden"></div>
+        </div>
+
+        <!-- Controls (Batting) -->
+        <div id="batting-controls" class="controls hidden">
+            <button id="hit-btn" class="action-btn">HIT</button>
+            <p class="guide-text">Tap HIT when ball is in the circle!</p>
+        </div>
+
+        <!-- Controls (Bowling) -->
+        <div id="bowling-controls" class="controls hidden">
+            <div class="bowling-options">
+                <p>Select Length:</p>
+                <div class="option-row">
+                    <button class="bowl-opt" data-length="short">Short</button>
+                    <button class="bowl-opt" data-length="good">Good</button>
+                    <button class="bowl-opt" data-length="full">Full</button>
+                </div>
+                <p>Select Speed:</p>
+                <div class="option-row">
+                    <button class="bowl-opt" data-speed="slow">Spin</button>
+                    <button class="bowl-opt" data-speed="fast">Fast</button>
+                </div>
+            </div>
+            <button id="bowl-btn" class="action-btn" disabled>BOWL</button>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="screen hidden">
+            <h2 id="match-result">YOU WON!</h2>
+            <div class="score-summary">
+                <p>Your Score: <span id="final-my-score">15/1</span></p>
+                <p>Opponent: <span id="final-opp-score">12/2</span></p>
+            </div>
+            <button onclick="location.reload()" class="primary-btn">PLAY AGAIN</button>
+        </div>
+        
+        <!-- Rules Modal -->
+         <div id="rules-modal" class="modal hidden">
+            <div class="modal-content">
+                <h3>Instructions</h3>
+                <ul>
+                    <li><strong>Batting:</strong> Wait for the ball to approach the batsman. Tap 'HIT' button or Press SPACEBAR when the ball is nearby. Timing is key!</li>
+                    <li><strong>Bowling:</strong> Select Length and Speed, then tap 'BOWL'. Try to outsmart the AI.</li>
+                    <li><strong>Winning:</strong> Score more runs than the opponent in 1 over (6 balls).</li>
+                </ul>
+                <button id="close-rules" class="secondary-btn">CLOSE</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
